@@ -3,47 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Control de Contrato - Enlaces de Contingencia CNT</title>
+<title>Control de Contrato · Enlaces de Contingencia CNT – EMOV EP</title>
 <style>
   * { box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; background: #f4f6f9; color: #222; }
   header { background: #0b3d6b; color: white; padding: 16px 24px; }
   header h1 { margin: 0; font-size: 20px; }
   header p { margin: 4px 0 0; font-size: 13px; opacity: 0.85; }
-  nav { background: #fff; border-bottom: 1px solid #ddd; display: flex; gap: 0; overflow-x: auto; }
-  nav button { background: none; border: none; padding: 14px 20px; cursor: pointer; font-size: 14px; border-bottom: 3px solid transparent; white-space: nowrap; }
+  nav { background: #fff; border-bottom: 1px solid #ddd; display: flex; overflow-x: auto; }
+  nav button { background: none; border: none; padding: 14px 18px; cursor: pointer; font-size: 13px; border-bottom: 3px solid transparent; white-space: nowrap; }
   nav button.active { border-bottom-color: #0b3d6b; font-weight: 600; color: #0b3d6b; }
   nav button:hover { background: #f0f4f8; }
-  main { padding: 20px; max-width: 1200px; margin: 0 auto; }
+  main { padding: 20px; max-width: 1300px; margin: 0 auto; }
   section { display: none; }
   section.active { display: block; }
   .card { background: white; border-radius: 8px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
   .card h2 { margin-top: 0; font-size: 16px; color: #0b3d6b; border-bottom: 1px solid #eee; padding-bottom: 8px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  label { display: block; font-size: 12px; color: #555; margin-bottom: 4px; font-weight: 600; }
-  input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; font-family: inherit; }
-  textarea { min-height: 60px; resize: vertical; }
-  button.btn { background: #0b3d6b; color: white; border: none; padding: 9px 16px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  label { display: block; font-size: 11px; color: #555; margin-bottom: 3px; font-weight: 600; }
+  input, select, textarea { width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; font-family: inherit; }
+  textarea { min-height: 50px; resize: vertical; }
+  button.btn { background: #0b3d6b; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600; }
   button.btn:hover { background: #082e52; }
   button.btn-sec { background: #e8edf2; color: #0b3d6b; }
   button.btn-sec:hover { background: #d5dfe8; }
   button.btn-danger { background: #c0392b; color: white; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { border: 1px solid #e0e0e0; padding: 8px; text-align: left; vertical-align: top; }
-  th { background: #f0f4f8; font-weight: 600; font-size: 12px; }
+  button.btn-sm { padding: 4px 8px; font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border: 1px solid #e0e0e0; padding: 6px; text-align: left; vertical-align: top; }
+  th { background: #f0f4f8; font-weight: 600; font-size: 11px; }
   tr:nth-child(even) td { background: #fafbfc; }
-  .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .kpi { background: white; border-left: 4px solid #0b3d6b; padding: 12px 14px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .kpi .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
-  .kpi .value { font-size: 20px; font-weight: 700; color: #0b3d6b; margin-top: 4px; }
-  .kpi .sub { font-size: 11px; color: #888; margin-top: 2px; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: white; border-left: 4px solid #0b3d6b; padding: 10px 12px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .kpi .label { font-size: 10px; color: #666; text-transform: uppercase; }
+  .kpi .value { font-size: 18px; font-weight: 700; color: #0b3d6b; margin-top: 2px; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 10px; font-weight: 600; }
   .badge-ok { background: #d4edda; color: #155724; }
   .badge-pend { background: #fff3cd; color: #856404; }
   .badge-tram { background: #cce5ff; color: #004085; }
   .badge-no { background: #f8d7da; color: #721c24; }
-  .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .small { font-size: 11px; color: #777; }
+  .subtabla { margin-top: 12px; }
+  .subtabla th { background: #e6eef6; }
+  .aviso { font-size: 11px; color: #0b6b3d; font-weight: 600; }
+  .seccion-detalle { background: #f9fbfd; border: 1px solid #e0e8f0; border-radius: 6px; padding: 12px; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -55,9 +59,11 @@
 
 <nav id="tabs">
   <button data-tab="ficha" class="active">1. Ficha del contrato</button>
-  <button data-tab="servicios">2. Servicios contratados</button>
-  <button data-tab="mensual">3. Registro mensual</button>
-  <button data-tab="resumen">4. Resumen y control</button>
+  <button data-tab="documentos">2. Documentos base</button>
+  <button data-tab="servicios">3. Servicios y pilotos</button>
+  <button data-tab="reserva">4. Reserva / Otros servicios</button>
+  <button data-tab="mensual">5. Registro mensual (informes y facturas)</button>
+  <button data-tab="resumen">6. Resumen y respaldo</button>
 </nav>
 
 <main>
@@ -67,7 +73,7 @@
   <div class="card">
     <h2>Datos generales del contrato</h2>
     <div class="grid">
-      <div><label>N° de contrato</label><input id="f_num" placeholder="Ej. RE-EP-EMOVEP-2026-XX"></div>
+      <div><label>N° de contrato</label><input id="f_num" placeholder="Ej. RE-CEP-EMOVEP-2026-04"></div>
       <div><label>Objeto</label><input id="f_obj" value="Contratación del servicio de enlaces de datos e internet de contingencia para EMOV EP"></div>
       <div><label>Contratista</label><input id="f_cont" value="Corporación Nacional de Telecomunicaciones – CNT E.P."></div>
       <div><label>RUC</label><input id="f_ruc" value="1768152560001"></div>
@@ -84,72 +90,139 @@
     </div>
     <div class="acciones">
       <button class="btn" onclick="guardarFicha()">Guardar ficha</button>
+      <span id="avisoFicha" class="aviso"></span>
     </div>
+  </div>
+</section>
+
+<!-- ================= DOCUMENTOS ================= -->
+<section id="tab-documentos">
+  <div class="card">
+    <h2>Documentos base del contrato</h2>
+    <p class="small">Sube el contrato, los TDR, la certificación presupuestaria y el informe de necesidad. Los archivos se guardan en este navegador. Si el contrato o TDR tienen texto seleccionable (PDF/Word), el sistema intentará extraer monto, plazo y RUC automáticamente.</p>
+    <div class="grid">
+      <div><label>Tipo de documento</label>
+        <select id="doc_tipo">
+          <option>Contrato</option>
+          <option>TDR / Especificaciones técnicas</option>
+          <option>Certificación presupuestaria</option>
+          <option>Informe de necesidad</option>
+          <option>Estudio de mercado</option>
+          <option>Informe de disponibilidad CNT</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div><label>Archivo (PDF, Word o TXT)</label><input id="doc_file" type="file" accept=".pdf,.doc,.docx,.txt"></div>
+      <div><label>Descripción breve</label><input id="doc_desc" placeholder="Ej. Contrato firmado"></div>
+    </div>
+    <div class="acciones">
+      <button class="btn" onclick="subirDoc()">Subir documento</button>
+    </div>
+    <hr style="margin:14px 0;border:none;border-top:1px solid #eee">
+    <table id="tablaDocs">
+      <thead><tr><th>Tipo</th><th>Descripción</th><th>Archivo</th><th>Tamaño</th><th>Fecha</th><th>Acciones</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="resultadoLectura" class="seccion-detalle" style="display:none"></div>
   </div>
 </section>
 
 <!-- ================= SERVICIOS ================= -->
 <section id="tab-servicios">
   <div class="card">
-    <h2>Servicios contratados (enlaces)</h2>
-    <p class="small">Registra cada enlace con su piloto, descripción, ancho de banda y precio mensual. El sistema calcula el monto mensual base.</p>
+    <h2>Servicios contratados (pilotos recurrentes)</h2>
+    <p class="small">Cada cambio se guarda automáticamente. El ítem de reserva de USD 5,418.89 está en la pestaña "4. Reserva / Otros servicios" y no se mezcla con los 8 enlaces mensuales.</p>
     <table id="tablaServicios">
       <thead>
         <tr>
-          <th>Piloto</th><th>Descripción</th><th>Ancho actual</th><th>Ancho propuesto</th>
+          <th>N° Piloto / Servicio</th><th>Descripción</th><th>Ancho actual</th><th>Ancho propuesto</th>
           <th>P. unitario mensual</th><th>Meses</th><th>Total</th><th></th>
         </tr>
       </thead>
       <tbody></tbody>
       <tfoot>
-        <tr><th colspan="6">TOTAL MENSUAL / TOTAL CONTRATO</th><th id="totalServicios">$0.00</th><th></th></tr>
+        <tr><th colspan="6">TOTAL MENSUAL DE LOS 8 ENLACES / TOTAL CONTRATO</th><th id="totalServicios">$0.00</th><th></th></tr>
       </tfoot>
     </table>
     <div class="acciones">
-      <button class="btn" onclick="agregarServicio()">+ Agregar servicio</button>
-      <button class="btn btn-sec" onclick="cargarServiciosCNT()">Cargar los 8 servicios de CNT</button>
+      <button class="btn" onclick="agregarServicio()">+ Agregar piloto manualmente</button>
+      <button class="btn btn-sec" onclick="cargarServiciosCNT()">Cargar los 8 pilotos de CNT</button>
+      <span id="avisoServ" class="aviso"></span>
     </div>
+  </div>
+</section>
+
+<!-- ================= RESERVA ================= -->
+<section id="tab-reserva">
+  <div class="card">
+    <h2>Reserva para otros servicios (ítem 9 del contrato)</h2>
+    <p class="small">En el contrato, el ítem "Otros servicios" es un valor de USD 5,418.89 con cantidad 1, sin piloto asignado, que se usa para nuevos enlaces, upgrades, traslados o instalaciones. Aquí controlas cuánto de esa reserva se ha consumido y queda disponible.</p>
+    <div class="grid">
+      <div><label>Monto de la reserva (sin IVA)</label><input id="r_monto" type="number" step="0.01" value="5418.89"></div>
+      <div><label>Consumido (calculado)</label><input id="r_cons" readonly></div>
+      <div><label>Disponible (calculado)</label><input id="r_disp" readonly></div>
+    </div>
+    <div class="acciones">
+      <button class="btn" onclick="guardarReserva()">Guardar monto de reserva</button>
+      <button class="btn btn-sec" onclick="agregarConsumo()">+ Registrar consumo de reserva</button>
+    </div>
+    <table id="tablaConsumos">
+      <thead><tr><th>Fecha</th><th>Nuevo piloto / servicio</th><th>Descripción</th><th>Monto (sin IVA)</th><th>N° factura</th><th>Observaciones</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
   </div>
 </section>
 
 <!-- ================= MENSUAL ================= -->
 <section id="tab-mensual">
   <div class="card">
-    <h2>Registro mensual de pagos</h2>
-    <p class="small">Cada mes debes registrar: informe de disponibilidad de CNT, tu informe del administrador, factura y estado de pago.</p>
-    <div class="grid">
-      <div><label>Mes / período (AAAA-MM)</label><input id="m_periodo" type="month"></div>
-      <div><label>Fecha informe CNT</label><input id="m_fcnt" type="date"></div>
-      <div><label>¿CNT confirma disponibilidad?</label>
-        <select id="m_conf"><option value="Sí">Sí</option><option value="No">No</option><option value="Parcial">Parcial</option></select>
+    <h2>Registro mensual</h2>
+    <p class="small">Primero registra la cabecera del mes (informe general de disponibilidad de CNT e informe del administrador). Luego, en el detalle, agrega una fila por cada factura de cada piloto (CNT factura por piloto).</p>
+
+    <div class="seccion-detalle">
+      <h3 style="margin-top:0;font-size:14px;color:#0b3d6b">Cabecera del mes</h3>
+      <div class="grid">
+        <div><label>Mes / período (AAAA-MM)</label><input id="m_periodo" type="month"></div>
+        <div><label>Fecha informe CNT</label><input id="m_fcnt" type="date"></div>
+        <div><label>¿CNT confirma disponibilidad?</label>
+          <select id="m_conf"><option value="Sí">Sí</option><option value="No">No</option><option value="Parcial">Parcial</option></select>
+        </div>
+        <div><label>Fecha informe administrador</label><input id="m_fadm" type="date"></div>
+        <div><label>Observaciones generales del mes</label><input id="m_obs"></div>
       </div>
-      <div><label>Fecha informe administrador</label><input id="m_fadm" type="date"></div>
-      <div><label>N° factura CNT</label><input id="m_fact" placeholder="Ej. 001-002-000123456"></div>
-      <div><label>Fecha factura</label><input id="m_ffact" type="date"></div>
-      <div><label>Monto factura (sin IVA)</label><input id="m_monto" type="number" step="0.01"></div>
-      <div><label>IVA (15%)</label><input id="m_iva" type="number" step="0.01" readonly></div>
-      <div><label>Total factura</label><input id="m_total" type="number" step="0.01" readonly></div>
-      <div><label>Estado del pago</label>
-        <select id="m_estado"><option>Pendiente</option><option>En trámite</option><option>Pagado</option></select>
+      <div class="acciones">
+        <button class="btn" onclick="guardarMes()">Guardar cabecera del mes</button>
+        <button class="btn btn-sec" onclick="generarFacturasMes()">Generar facturas de los pilotos activos</button>
+        <span id="avisoMes" class="aviso"></span>
       </div>
-      <div><label>Fecha de pago</label><input id="m_fpago" type="date"></div>
-      <div><label>Observaciones</label><input id="m_obs"></div>
     </div>
-    <div class="acciones">
-      <button class="btn" onclick="agregarMes()">+ Registrar mes</button>
-    </div>
-    <hr style="margin:18px 0;border:none;border-top:1px solid #eee">
-    <table id="tablaMensual">
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #eee">
+    <h3 style="font-size:14px;color:#0b3d6b">Detalle de facturas por piloto del mes seleccionado</h3>
+    <p class="small">Selecciona primero el período en la cabecera. Aquí aparecerán las facturas de ese mes. Cada factura tiene su propio N° y estado de pago.</p>
+
+    <table id="tablaFacturas">
       <thead>
         <tr>
-          <th>Período</th><th>Informe CNT</th><th>Conf.</th><th>Informe Adm.</th><th>Factura</th>
-          <th>Monto</th><th>IVA</th><th>Total</th><th>Estado</th><th>Fecha pago</th><th>Obs.</th><th></th>
+          <th>Piloto / Servicio</th><th>N° Factura</th><th>Fecha factura</th><th>Monto (sin IVA)</th>
+          <th>IVA</th><th>Total</th><th>Estado</th><th>Fecha pago</th><th>Observaciones</th><th></th>
         </tr>
       </thead>
       <tbody></tbody>
       <tfoot>
-        <tr><th colspan="5">TOTALES</th><th id="totMonto">$0</th><th id="totIva">$0</th><th id="totTotal">$0</th><th colspan="4"></th></tr>
+        <tr><th colspan="3">TOTALES DEL MES</th><th id="fm_monto">$0</th><th id="fm_iva">$0</th><th id="fm_total">$0</th><th colspan="4"></th></tr>
       </tfoot>
+    </table>
+
+    <div class="acciones">
+      <button class="btn" onclick="agregarFacturaManual()">+ Agregar factura manual</button>
+    </div>
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #eee">
+    <h3 style="font-size:14px;color:#0b3d6b">Meses registrados</h3>
+    <table id="tablaMeses">
+      <thead><tr><th>Período</th><th>Informe CNT</th><th>Conf.</th><th>Informe Adm.</th><th>Facturas</th><th>Total sin IVA</th><th>Pagado</th><th>Estado</th><th></th></tr></thead>
+      <tbody></tbody>
     </table>
   </div>
 </section>
@@ -172,15 +245,17 @@
 </main>
 
 <script>
-const KEY = 'emov_contrato_cnt_v1';
-let data = { ficha: {}, servicios: [], mensual: [] };
+const KEY = 'emov_contrato_cnt_v2';
+let data = { ficha:{}, docs:[], servicios:[], reserva:{monto:5418.89, consumos:[]}, meses:[] };
 
 function load() {
   const raw = localStorage.getItem(KEY);
   if (raw) { try { data = JSON.parse(raw); } catch(e){} }
   if (!data.ficha) data.ficha = {};
+  if (!data.docs) data.docs = [];
   if (!data.servicios) data.servicios = [];
-  if (!data.mensual) data.mensual = [];
+  if (!data.reserva) data.reserva = {monto:5418.89, consumos:[]};
+  if (!data.meses) data.meses = [];
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
 
@@ -189,7 +264,9 @@ function switchTab(name) {
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + name));
   if (name === 'resumen') renderResumen();
   if (name === 'servicios') renderServicios();
+  if (name === 'reserva') renderReserva();
   if (name === 'mensual') renderMensual();
+  if (name === 'documentos') renderDocs();
 }
 document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (b) switchTab(b.dataset.tab);
@@ -201,12 +278,107 @@ function guardarFicha() {
   ['num','obj','cont','ruc','monto','plazo','susc','ini','fin','adm','part','cert','pago','multa'].forEach(k => {
     const el = document.getElementById('f_' + k); if (el) f[k] = el.value;
   });
-  data.ficha = f; save(); alert('Ficha guardada');
+  data.ficha = f; save();
+  document.getElementById('avisoFicha').textContent = 'Ficha guardada ✓';
+  setTimeout(()=>document.getElementById('avisoFicha').textContent='', 2000);
 }
 function cargarFicha() {
   ['num','obj','cont','ruc','monto','plazo','susc','ini','fin','adm','part','cert','pago','multa'].forEach(k => {
     const el = document.getElementById('f_' + k); if (el && data.ficha[k] !== undefined) el.value = data.ficha[k];
   });
+}
+
+// ---------- DOCUMENTOS ----------
+let ultimoTextoDoc = '';
+function subirDoc() {
+  const tipo = document.getElementById('doc_tipo').value;
+  const file = document.getElementById('doc_file').files[0];
+  const desc = document.getElementById('doc_desc').value;
+  if (!file) return alert('Selecciona un archivo');
+  const reader = new FileReader();
+  reader.onload = () => {
+    const base64 = reader.result;
+    data.docs.push({tipo, desc, nombre:file.name, tamano:file.size, fecha:new Date().toISOString().slice(0,10), contenido:base64});
+    save(); renderDocs();
+    // Intentar leer texto si es txt o docx/pdf simple
+    if (file.name.toLowerCase().endsWith('.txt')) {
+      const text = reader.result; // no, es base64; hay que leer como texto
+    }
+    if (file.name.toLowerCase().endsWith('.txt')) {
+      const fr = new FileReader(); fr.onload = () => leerTextoExtraido(fr.result, file.name); fr.readAsText(file);
+    } else if (file.name.toLowerCase().endsWith('.pdf')) {
+      // Extracción básica de texto del PDF en base64 (muy simple)
+      leerPdfSimple(base64, file.name);
+    } else {
+      document.getElementById('resultadoLectura').style.display='block';
+      document.getElementById('resultadoLectura').innerHTML = '<b>Documento subido.</b> Para extracción automática de datos, sube el contrato o TDR en formato .txt (o copia y pega el texto en una caja). Los PDF escaneados como imagen no se pueden leer automáticamente sin OCR.';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function renderDocs() {
+  const tb = document.querySelector('#tablaDocs tbody');
+  tb.innerHTML = '';
+  data.docs.forEach((d, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${d.tipo}</td><td>${d.desc||''}</td><td>${d.nombre}</td>
+      <td>${(d.tamano/1024).toFixed(1)} KB</td><td>${d.fecha}</td>
+      <td>
+        <button class="btn btn-sm" onclick="abrirDoc(${i})">Ver / Descargar</button>
+        <button class="btn btn-danger btn-sm" onclick="delDoc(${i})">X</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+}
+function abrirDoc(i) {
+  const d = data.docs[i];
+  const w = window.open();
+  w.document.write('<iframe src="'+d.contenido+'" style="width:100%;height:100vh;border:none"></iframe>');
+}
+function delDoc(i) { if (confirm('¿Eliminar documento?')) { data.docs.splice(i,1); save(); renderDocs(); } }
+
+function leerTextoExtraido(texto, nombre) {
+  ultimoTextoDoc = texto;
+  const box = document.getElementById('resultadoLectura');
+  box.style.display = 'block';
+  const montoMatch = texto.match(/(?:monto|valor|presupuesto)[^$\d]{0,30}\$?\s*([\d.,]+)/i);
+  const plazoMatch = texto.match(/plazo[^\d]{0,30}(\d+)\s*(días|meses)/i);
+  const rucMatch = texto.match(/RUC[:\s]*(\d{13})/i);
+  box.innerHTML = `<b>Lectura automática de ${nombre}:</b><br>
+    Monto detectado: <b>${montoMatch ? montoMatch[1] : 'no detectado'}</b><br>
+    Plazo detectado: <b>${plazoMatch ? plazoMatch[1] + ' ' + plazoMatch[2] : 'no detectado'}</b><br>
+    RUC detectado: <b>${rucMatch ? rucMatch[1] : 'no detectado'}</b><br>
+    <button class="btn btn-sm" onclick="aplicarExtraidos()">Llevar a la ficha</button>`;
+  box.dataset.monto = montoMatch ? montoMatch[1].replace(/\./g,'').replace(',','.') : '';
+  box.dataset.plazo = plazoMatch ? (plazoMatch[2].toLowerCase().startsWith('mes') ? plazoMatch[1] : Math.round(parseInt(plazoMatch[1])/30)) : '';
+  box.dataset.ruc = rucMatch ? rucMatch[1] : '';
+}
+function aplicarExtraidos() {
+  const box = document.getElementById('resultadoLectura');
+  if (box.dataset.monto) document.getElementById('f_monto').value = box.dataset.monto;
+  if (box.dataset.plazo) document.getElementById('f_plazo').value = box.dataset.plazo;
+  if (box.dataset.ruc) document.getElementById('f_ruc').value = box.dataset.ruc;
+  guardarFicha(); switchTab('ficha');
+}
+function leerPdfSimple(base64, nombre) {
+  // Intentar leer texto del PDF decodificando base64 y buscando texto plano legible (muy básico)
+  try {
+    const bin = atob(base64.split(',')[1]);
+    let texto = '';
+    // Extraer cadenas entre paréntesis (típico de PDF con texto)
+    const matches = bin.match(/\(([^)]+)\)/g);
+    if (matches) texto = matches.map(m => m.slice(1,-1)).join(' ');
+    if (texto.length > 50) {
+      leerTextoExtraido(texto, nombre);
+    } else {
+      document.getElementById('resultadoLectura').style.display='block';
+      document.getElementById('resultadoLectura').innerHTML = '<b>PDF subido.</b> No se pudo extraer texto (probablemente es escaneado como imagen). Ingresa los datos manualmente en la ficha.';
+    }
+  } catch(e) {
+    document.getElementById('resultadoLectura').style.display='block';
+    document.getElementById('resultadoLectura').innerHTML = '<b>PDF subido.</b> No se pudo leer automáticamente. Ingresa los datos en la ficha.';
+  }
 }
 
 // ---------- SERVICIOS ----------
@@ -219,11 +391,11 @@ function cargarServiciosCNT() {
     {p:'2523096', d:'Servicio de internet Patio Retención San Joaquín – 20 MB', a:'4 MB', n:'20 MB', u:53.00, m:36},
     {p:'2523095', d:'Servicio de internet CDIT – 20 MB', a:'4 MB', n:'20 MB', u:53.00, m:36},
     {p:'2523094', d:'Servicio de internet Misicata – Sitio Principal – 100 MB', a:'10 MB', n:'100 MB', u:115.00, m:36},
-    {p:'2523090', d:'Servicio red datos interurbano ANT – 5 MB', a:'2 MB', n:'5 MB', u:30.00, m:36},
-    {p:'—', d:'Otros servicios (nuevos enlaces, upgrade, traslados, instalación)', a:'—', n:'—', u:5418.89, m:1}
+    {p:'2523090', d:'Servicio red datos interurbano ANT – 5 MB', a:'2 MB', n:'5 MB', u:30.00, m:36}
   ];
-  if (!confirm('¿Reemplazar la lista actual por los servicios de CNT?')) return;
+  if (!confirm('¿Reemplazar la lista de pilotos por los 8 enlaces de CNT?')) return;
   data.servicios = base; save(); renderServicios();
+  data.reserva.monto = 5418.89; save(); renderReserva();
 }
 function agregarServicio() {
   data.servicios.push({p:'', d:'', a:'', n:'', u:0, m:1}); save(); renderServicios();
@@ -235,113 +407,4 @@ function renderServicios() {
   data.servicios.forEach((s, i) => {
     const total = (s.u || 0) * (s.m || 0); tot += total;
     const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><input value="${s.p||''}" onchange="editServ(${i},'p',this.value)"></td>
-      <td><input value="${s.d||''}" onchange="editServ(${i},'d',this.value)"></td>
-      <td><input value="${s.a||''}" onchange="editServ(${i},'a',this.value)"></td>
-      <td><input value="${s.n||''}" onchange="editServ(${i},'n',this.value)"></td>
-      <td><input type="number" step="0.01" value="${s.u||0}" onchange="editServ(${i},'u',this.value)"></td>
-      <td><input type="number" value="${s.m||1}" onchange="editServ(${i},'m',this.value)"></td>
-      <td>$${total.toFixed(2)}</td>
-      <td><button class="btn btn-danger" onclick="delServ(${i})">X</button></td>`;
-    tb.appendChild(tr);
-  });
-  document.getElementById('totalServicios').textContent = '$' + tot.toFixed(2);
-}
-function editServ(i, k, v) { data.servicios[i][k] = (k==='u'||k==='m') ? parseFloat(v)||0 : v; save(); renderServicios(); }
-function delServ(i) { if (confirm('¿Eliminar este servicio?')) { data.servicios.splice(i,1); save(); renderServicios(); } }
-
-// ---------- MENSUAL ----------
-function calcIva() {
-  const m = parseFloat(document.getElementById('m_monto').value) || 0;
-  const iva = m * 0.15;
-  document.getElementById('m_iva').value = iva.toFixed(2);
-  document.getElementById('m_total').value = (m + iva).toFixed(2);
-}
-document.getElementById('m_monto').addEventListener('input', calcIva);
-
-function agregarMes() {
-  const r = {
-    periodo: document.getElementById('m_periodo').value,
-    fcnt: document.getElementById('m_fcnt').value,
-    conf: document.getElementById('m_conf').value,
-    fadm: document.getElementById('m_fadm').value,
-    fact: document.getElementById('m_fact').value,
-    ffact: document.getElementById('m_ffact').value,
-    monto: parseFloat(document.getElementById('m_monto').value) || 0,
-    iva: parseFloat(document.getElementById('m_iva').value) || 0,
-    total: parseFloat(document.getElementById('m_total').value) || 0,
-    estado: document.getElementById('m_estado').value,
-    fpago: document.getElementById('m_fpago').value,
-    obs: document.getElementById('m_obs').value
-  };
-  if (!r.periodo) return alert('Ingresa el período');
-  data.mensual.push(r); save(); renderMensual();
-  ['m_periodo','m_fcnt','m_fadm','m_fact','m_ffact','m_monto','m_iva','m_total','m_fpago','m_obs'].forEach(id => document.getElementById(id).value = '');
-}
-function renderMensual() {
-  const tb = document.querySelector('#tablaMensual tbody');
-  tb.innerHTML = '';
-  let tm=0, ti=0, tt=0;
-  data.mensual.sort((a,b)=> (a.periodo||'').localeCompare(b.periodo||''));
-  data.mensual.forEach((r, i) => {
-    tm += r.monto; ti += r.iva; tt += r.total;
-    const cls = r.estado === 'Pagado' ? 'badge-ok' : r.estado === 'En trámite' ? 'badge-tram' : 'badge-pend';
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${r.periodo}</td><td>${r.fcnt||''}</td><td>${r.conf||''}</td><td>${r.fadm||''}</td>
-      <td>${r.fact||''}</td><td>$${r.monto.toFixed(2)}</td><td>$${r.iva.toFixed(2)}</td>
-      <td>$${r.total.toFixed(2)}</td><td><span class="badge ${cls}">${r.estado}</span></td>
-      <td>${r.fpago||''}</td><td>${r.obs||''}</td>
-      <td><button class="btn btn-danger" onclick="delMes(${i})">X</button></td>`;
-    tb.appendChild(tr);
-  });
-  document.getElementById('totMonto').textContent = '$' + tm.toFixed(2);
-  document.getElementById('totIva').textContent = '$' + ti.toFixed(2);
-  document.getElementById('totTotal').textContent = '$' + tt.toFixed(2);
-}
-function delMes(i) { if (confirm('¿Eliminar registro?')) { data.mensual.splice(i,1); save(); renderMensual(); } }
-
-// ---------- RESUMEN ----------
-function renderResumen() {
-  const mesesPactados = parseInt(data.ficha.plazo) || 36;
-  const pagados = data.mensual.filter(r => r.estado === 'Pagado');
-  const pagadoSinIva = pagados.reduce((s,r)=>s+r.monto,0);
-  const pendiente = data.mensual.filter(r => r.estado !== 'Pagado').reduce((s,r)=>s+r.monto,0);
-  const kp = document.getElementById('kpis');
-  kp.innerHTML = `
-    <div class="kpi"><div class="label">Plazo pactado</div><div class="value">${mesesPactados} meses</div></div>
-    <div class="kpi"><div class="label">Meses registrados</div><div class="value">${data.mensual.length}</div></div>
-    <div class="kpi"><div class="label">Meses pagados</div><div class="value">${pagados.length}</div></div>
-    <div class="kpi"><div class="label">Pagado (sin IVA)</div><div class="value">$${pagadoSinIva.toFixed(2)}</div></div>
-    <div class="kpi"><div class="label">Pendiente (sin IVA)</div><div class="value">$${pendiente.toFixed(2)}</div></div>
-    <div class="kpi"><div class="label">Monto total contrato</div><div class="value">$${(parseFloat(data.ficha.monto)||0).toFixed(2)}</div></div>
-  `;
-}
-
-// ---------- EXPORT/IMPORT ----------
-function exportar() {
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'respaldo_contrato_cnt_' + new Date().toISOString().slice(0,10) + '.json';
-  a.click();
-}
-function importar(e) {
-  const f = e.target.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try { data = JSON.parse(r.result); save(); cargarFicha(); renderServicios(); renderMensual(); renderResumen(); alert('Datos importados'); }
-    catch(err) { alert('Archivo inválido'); }
-  };
-  r.readAsText(f);
-}
-function limpiarTodo() {
-  if (confirm('¿Borrar TODOS los datos guardados?')) { localStorage.removeItem(KEY); location.reload(); }
-}
-
-// ---------- INIT ----------
-load(); cargarFicha(); renderServicios(); renderMensual();
-</script>
-</body>
-</html>
+    tr.innerHTML =
