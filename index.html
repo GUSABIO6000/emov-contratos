@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control de Contrato - Enlaces de Contingencia CNT</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; background: #f4f6f9; color: #222; }
+  header { background: #0b3d6b; color: white; padding: 16px 24px; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: 0.85; }
+  nav { background: #fff; border-bottom: 1px solid #ddd; display: flex; gap: 0; overflow-x: auto; }
+  nav button { background: none; border: none; padding: 14px 20px; cursor: pointer; font-size: 14px; border-bottom: 3px solid transparent; white-space: nowrap; }
+  nav button.active { border-bottom-color: #0b3d6b; font-weight: 600; color: #0b3d6b; }
+  nav button:hover { background: #f0f4f8; }
+  main { padding: 20px; max-width: 1200px; margin: 0 auto; }
+  section { display: none; }
+  section.active { display: block; }
+  .card { background: white; border-radius: 8px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .card h2 { margin-top: 0; font-size: 16px; color: #0b3d6b; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  label { display: block; font-size: 12px; color: #555; margin-bottom: 4px; font-weight: 600; }
+  input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; font-family: inherit; }
+  textarea { min-height: 60px; resize: vertical; }
+  button.btn { background: #0b3d6b; color: white; border: none; padding: 9px 16px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; }
+  button.btn:hover { background: #082e52; }
+  button.btn-sec { background: #e8edf2; color: #0b3d6b; }
+  button.btn-sec:hover { background: #d5dfe8; }
+  button.btn-danger { background: #c0392b; color: white; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e0e0e0; padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #f0f4f8; font-weight: 600; font-size: 12px; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: white; border-left: 4px solid #0b3d6b; padding: 12px 14px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .kpi .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi .value { font-size: 20px; font-weight: 700; color: #0b3d6b; margin-top: 4px; }
+  .kpi .sub { font-size: 11px; color: #888; margin-top: 2px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .badge-ok { background: #d4edda; color: #155724; }
+  .badge-pend { background: #fff3cd; color: #856404; }
+  .badge-tram { background: #cce5ff; color: #004085; }
+  .badge-no { background: #f8d7da; color: #721c24; }
+  .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .small { font-size: 11px; color: #777; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Control de Contrato · Enlaces de Contingencia CNT – EMOV EP</h1>
+  <p>Administrador del contrato · Seguimiento mensual de servicios, informes y pagos</p>
+</header>
+
+<nav id="tabs">
+  <button data-tab="ficha" class="active">1. Ficha del contrato</button>
+  <button data-tab="servicios">2. Servicios contratados</button>
+  <button data-tab="mensual">3. Registro mensual</button>
+  <button data-tab="resumen">4. Resumen y control</button>
+</nav>
+
+<main>
+
+<!-- ================= FICHA ================= -->
+<section id="tab-ficha" class="active">
+  <div class="card">
+    <h2>Datos generales del contrato</h2>
+    <div class="grid">
+      <div><label>N° de contrato</label><input id="f_num" placeholder="Ej. RE-EP-EMOVEP-2026-XX"></div>
+      <div><label>Objeto</label><input id="f_obj" value="Contratación del servicio de enlaces de datos e internet de contingencia para EMOV EP"></div>
+      <div><label>Contratista</label><input id="f_cont" value="Corporación Nacional de Telecomunicaciones – CNT E.P."></div>
+      <div><label>RUC</label><input id="f_ruc" value="1768152560001"></div>
+      <div><label>Monto total (sin IVA, USD)</label><input id="f_monto" type="number" step="0.01" value="22086.89"></div>
+      <div><label>Plazo (meses)</label><input id="f_plazo" type="number" value="36"></div>
+      <div><label>Fecha de suscripción</label><input id="f_susc" type="date"></div>
+      <div><label>Inicio del plazo</label><input id="f_ini" type="date"></div>
+      <div><label>Fin del plazo</label><input id="f_fin" type="date"></div>
+      <div><label>Administrador del contrato</label><input id="f_adm" placeholder="Nombre y cargo"></div>
+      <div><label>Partida presupuestaria</label><input id="f_part" value="001.01.000.530105.000.2 TELECOMUNICACIONES"></div>
+      <div><label>Certificación presupuestaria</label><input id="f_cert" placeholder="N° y fecha"></div>
+      <div><label>Forma de pago</label><input id="f_pago" value="Mensual, contra informe de disponibilidad de CNT e informe del administrador"></div>
+      <div><label>Multa por día de retardo (por mil)</label><input id="f_multa" type="number" step="0.01" value="1"></div>
+    </div>
+    <div class="acciones">
+      <button class="btn" onclick="guardarFicha()">Guardar ficha</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+<section id="tab-servicios">
+  <div class="card">
+    <h2>Servicios contratados (enlaces)</h2>
+    <p class="small">Registra cada enlace con su piloto, descripción, ancho de banda y precio mensual. El sistema calcula el monto mensual base.</p>
+    <table id="tablaServicios">
+      <thead>
+        <tr>
+          <th>Piloto</th><th>Descripción</th><th>Ancho actual</th><th>Ancho propuesto</th>
+          <th>P. unitario mensual</th><th>Meses</th><th>Total</th><th></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr><th colspan="6">TOTAL MENSUAL / TOTAL CONTRATO</th><th id="totalServicios">$0.00</th><th></th></tr>
+      </tfoot>
+    </table>
+    <div class="acciones">
+      <button class="btn" onclick="agregarServicio()">+ Agregar servicio</button>
+      <button class="btn btn-sec" onclick="cargarServiciosCNT()">Cargar los 8 servicios de CNT</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENSUAL ================= -->
+<section id="tab-mensual">
+  <div class="card">
+    <h2>Registro mensual de pagos</h2>
+    <p class="small">Cada mes debes registrar: informe de disponibilidad de CNT, tu informe del administrador, factura y estado de pago.</p>
+    <div class="grid">
+      <div><label>Mes / período (AAAA-MM)</label><input id="m_periodo" type="month"></div>
+      <div><label>Fecha informe CNT</label><input id="m_fcnt" type="date"></div>
+      <div><label>¿CNT confirma disponibilidad?</label>
+        <select id="m_conf"><option value="Sí">Sí</option><option value="No">No</option><option value="Parcial">Parcial</option></select>
+      </div>
+      <div><label>Fecha informe administrador</label><input id="m_fadm" type="date"></div>
+      <div><label>N° factura CNT</label><input id="m_fact" placeholder="Ej. 001-002-000123456"></div>
+      <div><label>Fecha factura</label><input id="m_ffact" type="date"></div>
+      <div><label>Monto factura (sin IVA)</label><input id="m_monto" type="number" step="0.01"></div>
+      <div><label>IVA (15%)</label><input id="m_iva" type="number" step="0.01" readonly></div>
+      <div><label>Total factura</label><input id="m_total" type="number" step="0.01" readonly></div>
+      <div><label>Estado del pago</label>
+        <select id="m_estado"><option>Pendiente</option><option>En trámite</option><option>Pagado</option></select>
+      </div>
+      <div><label>Fecha de pago</label><input id="m_fpago" type="date"></div>
+      <div><label>Observaciones</label><input id="m_obs"></div>
+    </div>
+    <div class="acciones">
+      <button class="btn" onclick="agregarMes()">+ Registrar mes</button>
+    </div>
+    <hr style="margin:18px 0;border:none;border-top:1px solid #eee">
+    <table id="tablaMensual">
+      <thead>
+        <tr>
+          <th>Período</th><th>Informe CNT</th><th>Conf.</th><th>Informe Adm.</th><th>Factura</th>
+          <th>Monto</th><th>IVA</th><th>Total</th><th>Estado</th><th>Fecha pago</th><th>Obs.</th><th></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr><th colspan="5">TOTALES</th><th id="totMonto">$0</th><th id="totIva">$0</th><th id="totTotal">$0</th><th colspan="4"></th></tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- ================= RESUMEN ================= -->
+<section id="tab-resumen">
+  <div class="resumen" id="kpis"></div>
+  <div class="card">
+    <h2>Respaldo y restauración de datos</h2>
+    <p class="small">Los datos se guardan en este navegador. Exporta un respaldo para no perderlos o para llevarlos a otra computadora.</p>
+    <div class="acciones">
+      <button class="btn" onclick="exportar()">Exportar datos (.json)</button>
+      <button class="btn btn-sec" onclick="document.getElementById('fileImport').click()">Importar datos</button>
+      <input id="fileImport" type="file" accept=".json" style="display:none" onchange="importar(event)">
+      <button class="btn btn-danger" onclick="limpiarTodo()">Borrar todo</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const KEY = 'emov_contrato_cnt_v1';
+let data = { ficha: {}, servicios: [], mensual: [] };
+
+function load() {
+  const raw = localStorage.getItem(KEY);
+  if (raw) { try { data = JSON.parse(raw); } catch(e){} }
+  if (!data.ficha) data.ficha = {};
+  if (!data.servicios) data.servicios = [];
+  if (!data.mensual) data.mensual = [];
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
+
+function switchTab(name) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + name));
+  if (name === 'resumen') renderResumen();
+  if (name === 'servicios') renderServicios();
+  if (name === 'mensual') renderMensual();
+}
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (b) switchTab(b.dataset.tab);
+});
+
+// ---------- FICHA ----------
+function guardarFicha() {
+  const f = {};
+  ['num','obj','cont','ruc','monto','plazo','susc','ini','fin','adm','part','cert','pago','multa'].forEach(k => {
+    const el = document.getElementById('f_' + k); if (el) f[k] = el.value;
+  });
+  data.ficha = f; save(); alert('Ficha guardada');
+}
+function cargarFicha() {
+  ['num','obj','cont','ruc','monto','plazo','susc','ini','fin','adm','part','cert','pago','multa'].forEach(k => {
+    const el = document.getElementById('f_' + k); if (el && data.ficha[k] !== undefined) el.value = data.ficha[k];
+  });
+}
+
+// ---------- SERVICIOS ----------
+function cargarServiciosCNT() {
+  const base = [
+    {p:'2523098', d:'Servicio de internet Capulispamba – 20 MB', a:'4 MB', n:'20 MB', u:53.00, m:36},
+    {p:'2523093', d:'Servicio de internet Mayancela – 20 MB', a:'4 MB', n:'20 MB', u:53.00, m:36},
+    {p:'2523092', d:'Servicio de internet Terminal Terrestre – 20 MB', a:'4 MB', n:'20 MB', u:53.00, m:36},
+    {p:'2523091', d:'Servicio de internet Parque de la Madre – 20 MB', a:'4 MB', n:'20 MB', u:53.00, m:36},
+    {p:'2523096', d:'Servicio de internet Patio Retención San Joaquín – 20 MB', a:'4 MB', n:'20 MB', u:53.00, m:36},
+    {p:'2523095', d:'Servicio de internet CDIT – 20 MB', a:'4 MB', n:'20 MB', u:53.00, m:36},
+    {p:'2523094', d:'Servicio de internet Misicata – Sitio Principal – 100 MB', a:'10 MB', n:'100 MB', u:115.00, m:36},
+    {p:'2523090', d:'Servicio red datos interurbano ANT – 5 MB', a:'2 MB', n:'5 MB', u:30.00, m:36},
+    {p:'—', d:'Otros servicios (nuevos enlaces, upgrade, traslados, instalación)', a:'—', n:'—', u:5418.89, m:1}
+  ];
+  if (!confirm('¿Reemplazar la lista actual por los servicios de CNT?')) return;
+  data.servicios = base; save(); renderServicios();
+}
+function agregarServicio() {
+  data.servicios.push({p:'', d:'', a:'', n:'', u:0, m:1}); save(); renderServicios();
+}
+function renderServicios() {
+  const tb = document.querySelector('#tablaServicios tbody');
+  tb.innerHTML = '';
+  let tot = 0;
+  data.servicios.forEach((s, i) => {
+    const total = (s.u || 0) * (s.m || 0); tot += total;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input value="${s.p||''}" onchange="editServ(${i},'p',this.value)"></td>
+      <td><input value="${s.d||''}" onchange="editServ(${i},'d',this.value)"></td>
+      <td><input value="${s.a||''}" onchange="editServ(${i},'a',this.value)"></td>
+      <td><input value="${s.n||''}" onchange="editServ(${i},'n',this.value)"></td>
+      <td><input type="number" step="0.01" value="${s.u||0}" onchange="editServ(${i},'u',this.value)"></td>
+      <td><input type="number" value="${s.m||1}" onchange="editServ(${i},'m',this.value)"></td>
+      <td>$${total.toFixed(2)}</td>
+      <td><button class="btn btn-danger" onclick="delServ(${i})">X</button></td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('totalServicios').textContent = '$' + tot.toFixed(2);
+}
+function editServ(i, k, v) { data.servicios[i][k] = (k==='u'||k==='m') ? parseFloat(v)||0 : v; save(); renderServicios(); }
+function delServ(i) { if (confirm('¿Eliminar este servicio?')) { data.servicios.splice(i,1); save(); renderServicios(); } }
+
+// ---------- MENSUAL ----------
+function calcIva() {
+  const m = parseFloat(document.getElementById('m_monto').value) || 0;
+  const iva = m * 0.15;
+  document.getElementById('m_iva').value = iva.toFixed(2);
+  document.getElementById('m_total').value = (m + iva).toFixed(2);
+}
+document.getElementById('m_monto').addEventListener('input', calcIva);
+
+function agregarMes() {
+  const r = {
+    periodo: document.getElementById('m_periodo').value,
+    fcnt: document.getElementById('m_fcnt').value,
+    conf: document.getElementById('m_conf').value,
+    fadm: document.getElementById('m_fadm').value,
+    fact: document.getElementById('m_fact').value,
+    ffact: document.getElementById('m_ffact').value,
+    monto: parseFloat(document.getElementById('m_monto').value) || 0,
+    iva: parseFloat(document.getElementById('m_iva').value) || 0,
+    total: parseFloat(document.getElementById('m_total').value) || 0,
+    estado: document.getElementById('m_estado').value,
+    fpago: document.getElementById('m_fpago').value,
+    obs: document.getElementById('m_obs').value
+  };
+  if (!r.periodo) return alert('Ingresa el período');
+  data.mensual.push(r); save(); renderMensual();
+  ['m_periodo','m_fcnt','m_fadm','m_fact','m_ffact','m_monto','m_iva','m_total','m_fpago','m_obs'].forEach(id => document.getElementById(id).value = '');
+}
+function renderMensual() {
+  const tb = document.querySelector('#tablaMensual tbody');
+  tb.innerHTML = '';
+  let tm=0, ti=0, tt=0;
+  data.mensual.sort((a,b)=> (a.periodo||'').localeCompare(b.periodo||''));
+  data.mensual.forEach((r, i) => {
+    tm += r.monto; ti += r.iva; tt += r.total;
+    const cls = r.estado === 'Pagado' ? 'badge-ok' : r.estado === 'En trámite' ? 'badge-tram' : 'badge-pend';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${r.periodo}</td><td>${r.fcnt||''}</td><td>${r.conf||''}</td><td>${r.fadm||''}</td>
+      <td>${r.fact||''}</td><td>$${r.monto.toFixed(2)}</td><td>$${r.iva.toFixed(2)}</td>
+      <td>$${r.total.toFixed(2)}</td><td><span class="badge ${cls}">${r.estado}</span></td>
+      <td>${r.fpago||''}</td><td>${r.obs||''}</td>
+      <td><button class="btn btn-danger" onclick="delMes(${i})">X</button></td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('totMonto').textContent = '$' + tm.toFixed(2);
+  document.getElementById('totIva').textContent = '$' + ti.toFixed(2);
+  document.getElementById('totTotal').textContent = '$' + tt.toFixed(2);
+}
+function delMes(i) { if (confirm('¿Eliminar registro?')) { data.mensual.splice(i,1); save(); renderMensual(); } }
+
+// ---------- RESUMEN ----------
+function renderResumen() {
+  const mesesPactados = parseInt(data.ficha.plazo) || 36;
+  const pagados = data.mensual.filter(r => r.estado === 'Pagado');
+  const pagadoSinIva = pagados.reduce((s,r)=>s+r.monto,0);
+  const pendiente = data.mensual.filter(r => r.estado !== 'Pagado').reduce((s,r)=>s+r.monto,0);
+  const kp = document.getElementById('kpis');
+  kp.innerHTML = `
+    <div class="kpi"><div class="label">Plazo pactado</div><div class="value">${mesesPactados} meses</div></div>
+    <div class="kpi"><div class="label">Meses registrados</div><div class="value">${data.mensual.length}</div></div>
+    <div class="kpi"><div class="label">Meses pagados</div><div class="value">${pagados.length}</div></div>
+    <div class="kpi"><div class="label">Pagado (sin IVA)</div><div class="value">$${pagadoSinIva.toFixed(2)}</div></div>
+    <div class="kpi"><div class="label">Pendiente (sin IVA)</div><div class="value">$${pendiente.toFixed(2)}</div></div>
+    <div class="kpi"><div class="label">Monto total contrato</div><div class="value">$${(parseFloat(data.ficha.monto)||0).toFixed(2)}</div></div>
+  `;
+}
+
+// ---------- EXPORT/IMPORT ----------
+function exportar() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'respaldo_contrato_cnt_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+}
+function importar(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try { data = JSON.parse(r.result); save(); cargarFicha(); renderServicios(); renderMensual(); renderResumen(); alert('Datos importados'); }
+    catch(err) { alert('Archivo inválido'); }
+  };
+  r.readAsText(f);
+}
+function limpiarTodo() {
+  if (confirm('¿Borrar TODOS los datos guardados?')) { localStorage.removeItem(KEY); location.reload(); }
+}
+
+// ---------- INIT ----------
+load(); cargarFicha(); renderServicios(); renderMensual();
+</script>
+</body>
+</html>
